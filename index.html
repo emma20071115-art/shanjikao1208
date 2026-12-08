@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1E3A5F">
+  <meta name="description" content="客語拼音對照、押韻搜尋與 AI 歌曲創作靈感工具。">
+  <title>客韻靈感室 Hakka Muse Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#top" aria-label="客韻靈感室首頁"><span class="brand-mark">客</span><span><strong>客韻靈感室</strong><small>HAKKA MUSE STUDIO</small></span></a>
+      <nav aria-label="快速導覽"><a href="#dictionary">拼音對照表</a><a href="#inspiration">靈感產生器</a><a href="#prompt">AI 音樂工作台</a></nav>
+      <a class="nav-cta" href="#inspiration">開始創作 <span>↗</span></a>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow"><span class="live-dot"></span> HAKKA LANGUAGE × MUSIC LAB</p>
+        <h1>讓客語的聲音，<br><em>唱進新的日常。</em></h1>
+        <p class="hero-desc">從一個詞、一段旋律開始。探索客語的聲韻之美，<br class="desktop-only">把靈感寫成屬於你的下一首歌。</p>
+        <a class="button button-orange" href="#dictionary">探索詞彙 <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-label="山城日落與桐花的抽象插畫"><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><div class="flower flower-a">✿</div><div class="flower flower-b">✿</div><div class="flower flower-c">✿</div><div class="art-caption"><span>山城四季・聲韻流轉</span><span>EST. 2025</span></div></div>
+      <div class="hero-stats"><span><b>01</b> 探索詞彙</span><span><b>02</b> 捕捉靈感</span><span><b>03</b> 寫下你的歌</span></div>
+    </section>
+    <section class="section dictionary-section" id="dictionary">
+      <div class="section-heading"><div><p class="eyebrow">WORD BANK · 詞彙探索</p><h2>多語拼音對照</h2><p class="section-sub">尋找一個詞，也尋找它可能成為的旋律。</p></div><span class="section-index">01 / 03</span></div>
+      <div class="tools-panel">
+        <label class="searchbox"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="搜尋漢字、拼音、華語或英語…" aria-label="搜尋詞彙"><kbd>⌘ K</kbd></label>
+        <div class="filter-row"><div class="category-filters" id="categoryFilters" aria-label="分類篩選"></div><div class="dialect-toggle" role="group" aria-label="選擇腔調"><button class="dialect-btn active" data-dialect="sixian" aria-pressed="true">四縣腔</button><button class="dialect-btn" data-dialect="hailu" aria-pressed="false">海陸腔</button></div></div>
+      </div>
+      <div class="result-meta"><span id="resultCount">載入詞彙中</span><span>點選詞卡，放進你的歌詞裡 ↗</span></div>
+      <div class="word-grid" id="wordGrid" aria-live="polite"></div>
+      <div class="empty-state hidden" id="emptyState">找不到相符詞彙，試試其他關鍵字或分類。</div>
+    </section>
+    <section class="section inspiration-section" id="inspiration">
+      <div class="section-heading"><div><p class="eyebrow">CREATIVE SPARK · 靈感實驗</p><h2>下一首歌，從這裡開始</h2><p class="section-sub">選個主題與曲風，讓靈感帶你走一段。</p></div><span class="section-index">02 / 03</span></div>
+      <div class="studio-grid"><div class="control-card"><div class="card-kicker"><span class="step-number">A</span> 設定創作方向</div><label class="field-label" for="themeSelect">今天想寫什麼？</label><select id="themeSelect"></select><label class="field-label" for="genreSelect">讓它用什麼聲音說？</label><select id="genreSelect"></select><button class="button button-orange spark-button" id="sparkButton"><span>✳</span> 隨機激發靈感 <span>↗</span></button><p class="hint">隨機組合一個主題與聲音，靈感也能慢慢長出來。</p></div>
+        <article class="plan-card" id="planCard"><div class="plan-topline"><span class="plan-label"><span class="live-dot"></span> YOUR NEXT SONG</span><span class="plan-id">NO. <span id="planNumber">01</span></span></div><p class="plan-overline">創作企劃 / THEME</p><h3 id="planTheme">山城午後，慢慢亮起來</h3><div class="plan-tags"><span id="planGenre">CITY POP</span><span id="planMood"># 懷舊而明亮</span></div><div class="bpm-wrap"><div><span class="bpm-number" id="planBpm">96</span><span class="bpm-unit">BPM</span></div><span class="bpm-note">建議節拍<br>讓心跳找到拍子</span><div class="bpm-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <label class="lyrics-label" for="lyricsDraft"><span>客語歌詞草稿</span><span class="editable-tag">可自由編輯 ✎</span></label><textarea id="lyricsDraft" spellcheck="false" aria-label="可編輯的客語歌詞草稿"></textarea><div class="lyric-footer"><span id="draftWords">0 字</span><button class="text-button" id="clearDraft">清空草稿 <span>↺</span></button></div></article></div>
+    </section>
+    <section class="section prompt-section" id="prompt">
+      <div class="section-heading"><div><p class="eyebrow">SUNO AI · PROMPT WORKBENCH</p><h2>把文字，交給音樂</h2><p class="section-sub">複製下方內容，貼入 Suno AI，讓你的客語歌詞開始旅行。</p></div><span class="section-index">03 / 03</span></div>
+      <div class="prompt-grid"><article class="output-card style-output"><div class="output-head"><div><span class="output-icon">✳</span><div><p class="output-title">STYLE OF MUSIC</p><p class="output-caption">英文音樂風格標籤</p></div></div><button class="copy-button" data-copy="styleOutput"><span>▢</span> 複製</button></div><textarea id="styleOutput" readonly aria-label="Style of Music prompt"></textarea><div class="output-foot"><span class="status-dot"></span> 已依目前設定即時更新</div></article>
+        <article class="output-card lyrics-output"><div class="output-head"><div><span class="output-icon">♫</span><div><p class="output-title">CUSTOM LYRICS</p><p class="output-caption">結構化歌詞內容</p></div></div><button class="copy-button" data-copy="lyricsOutput"><span>▢</span> 複製</button></div><textarea id="lyricsOutput" readonly aria-label="Custom Lyrics lyrics"></textarea><div class="output-foot"><span class="status-dot"></span> 與歌詞草稿同步</div></article></div>
+      <p class="privacy-note"><span>✳</span> 你的草稿只留在這個瀏覽器分頁中，隨時可以複製、修改、重新開始。</p>
+    </section>
+    <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark">客</span><span><strong>客韻靈感室</strong><small>HAKKA MUSE STUDIO</small></span></a><p>讓母語的旋律，繼續生長。<span>© 2025 Hakka Muse Studio</span></p><a href="#top" class="back-top">BACK TO TOP ↑</a></footer>
+  </main><div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
